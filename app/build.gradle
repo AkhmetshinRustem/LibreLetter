@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.libreletter.keyboard'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'org.libreletter.keyboard'
+        minSdk 34
+        targetSdk 35
+        versionCode 33
+        versionName '0.4.9'
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file(System.getenv('KEYBOARD_DEBUG_KEYSTORE') ?: new File(System.getProperty('user.home'), '.android/debug.keystore'))
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

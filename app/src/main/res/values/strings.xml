@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">LibreLetter</string>
+    <string name="about_description">LibreLetter %1$s\nFree to Type\n\nFree and open-source software.\nGNU General Public License v3.0</string>
+</resources>
