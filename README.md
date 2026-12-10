@@ -14,13 +14,13 @@ Highlights include:
 - **Tools close to the letters.** A permanent number row, numeric keypad, symbol pages and editing toolbar are available on the keyboard. Multiple language layouts and a choice of voice-input service are included.
 - **Open source.** The project is licensed under GPL-3.0-only, and its source code is available in this repository.
 
-The current version is 0.4.9.
+The current version is 0.4.10.
 
 ## Installation
 
-Requires Android 14 or later.
+Requires Android 14 or later. Use the release APK for normal installation; debug builds are for testing.
 
-1. Download [LibreLetter 0.4.9](releases/LibreLetter-0.4.9.apk) and open it on your Android device. If prompted, allow installation from the source used to open the file.
+1. Download [LibreLetter 0.4.10](releases/LibreLetter-0.4.10.apk) and open it on your Android device. If prompted, allow installation from the source used to open the file.
 2. Open LibreLetter, select **1. Enable LibreLetter in system settings**, and enable it in the keyboard list.
 3. Return to LibreLetter, select **2. Set LibreLetter as default**, choose it, and try the test field.
 
@@ -37,4 +37,4 @@ On Windows use `.\gradlew.bat`. The debug APK is generated under `app/build/outp
 
 ## License
 
-GPL-3.0-only. See [LICENSE](LICENSE).
+GPL-3.0-only. See [LICENSE](LICENSE). The application declares no third-party runtime library dependencies. The Gradle Wrapper is a build tool from the [Gradle project](https://github.com/gradle/gradle), distributed under the Apache License 2.0.
