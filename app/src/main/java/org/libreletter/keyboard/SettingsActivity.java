@@ -4,10 +4,12 @@ package org.libreletter.keyboard;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ComponentName;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.speech.RecognitionService;
@@ -145,6 +147,22 @@ public final class SettingsActivity extends Activity {
         about.setPadding(0, dp(8), 0, dp(8));
         content.addView(about);
         button(t("Полный текст лицензии GPLv3", "Full GPLv3 license text"), this::showLicense);
+        button("AkhmetshinRustem · GitHub", this::openAuthorRepositories);
+        TextView copyright = new TextView(this);
+        copyright.setText(R.string.author_copyright);
+        copyright.setTextSize(16);
+        copyright.setPadding(0, dp(8), 0, dp(8));
+        content.addView(copyright);
+    }
+
+    private void openAuthorRepositories() {
+        Intent intent = new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://github.com/AkhmetshinRustem?tab=repositories"));
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException error) {
+            notice(t("Не удалось открыть страницу GitHub", "Could not open the GitHub page"));
+        }
     }
 
     private void showTalkBackEchoHelp() {

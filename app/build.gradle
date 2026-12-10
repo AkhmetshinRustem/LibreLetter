@@ -11,8 +11,8 @@ android {
         applicationId 'org.libreletter.keyboard'
         minSdk 34
         targetSdk 35
-        versionCode 34
-        versionName '0.4.10'
+        versionCode 35
+        versionName '0.4.11'
     }
 
     signingConfigs {
