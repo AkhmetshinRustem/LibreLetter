@@ -217,6 +217,10 @@ public final class KeyboardService extends InputMethodService {
 
     @Override public void onFinishInputView(boolean finishing) {
         echoHandler.removeCallbacks(refreshSentenceCase);
+        if (page >= 0) {
+            page = -1;
+            numeric = false;
+        }
         clearTypedStatus();
         dismissPreview();
         stopVoice();
@@ -750,6 +754,7 @@ public final class KeyboardService extends InputMethodService {
             InputConnection input = getCurrentInputConnection();
             if (prose && input != null) {
                 capitalize = (opening && editor.initialSelStart == 0 && editor.initialSelEnd == 0)
+                    || atStartOfLine(input)
                     || (input.getCursorCapsMode(InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
                     & InputType.TYPE_TEXT_FLAG_CAP_SENTENCES) != 0;
             }
@@ -758,6 +763,17 @@ public final class KeyboardService extends InputMethodService {
             shifted = capitalize;
             updateShift();
         }
+    }
+
+    private boolean atStartOfLine(InputConnection input) {
+        CharSequence before = input.getTextBeforeCursor(128, 0);
+        if (before == null) return false;
+        for (int i = before.length() - 1; i >= 0; i--) {
+            char c = before.charAt(i);
+            if (c == '\n' || c == '\r') return true;
+            if (c != ' ' && c != '\t') return false;
+        }
+        return false;
     }
 
     private String displayed(String letter) { return shifted ? letter.toUpperCase(layout.locale()) : letter; }
